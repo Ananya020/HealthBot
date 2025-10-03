@@ -20,7 +20,9 @@ def create_access_token(subject: str, expires_delta: Optional[timedelta] = None)
     return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=ALGORITHM)
 
 def create_refresh_token(subject: str, expires_delta: Optional[timedelta] = None):
-    expire = datetime.utcnow() + (expires_delta or timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS))
+    expire = datetime.utcnow() + (
+        expires_delta or timedelta(minutes=settings.REFRESH_TOKEN_EXPIRE_MINUTES)
+    )
     to_encode = {"exp": expire, "sub": str(subject), "type": "refresh"}
     return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=ALGORITHM)
 
@@ -32,9 +34,8 @@ def decode_token(token: str):
         return None
     
 from cryptography.fernet import Fernet
-# Later, integrate GCP KMS or AWS KMS
+# Placeholder crypto utilities; do not execute at import time
 
-# Temporary symmetric encryption key
 key = Fernet.generate_key()
 fernet = Fernet(key)
 
@@ -43,7 +44,3 @@ def encrypt_data(plaintext: bytes) -> bytes:
 
 def decrypt_data(ciphertext: bytes) -> bytes:
     return fernet.decrypt(ciphertext)
-
-encrypted_content = encrypt_data(report_text.encode())
-# Save encrypted_content in DB
-decrypted_content = decrypt_data(encrypted_content).decode()

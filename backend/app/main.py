@@ -16,9 +16,9 @@ app.add_middleware(
 )
 
 # Include API routers
-app.include_router(auth.router, prefix="/auth", tags=["auth"])
-app.include_router(reports.router, prefix="/reports", tags=["reports"])
-app.include_router(chatbot.router, prefix="/chatbot", tags=["chatbot"])
-app.include_router(reminders.router, prefix="/reminders", tags=["reminders"])
-app.include_router(tts.router, prefix="/tts", tags=["tts"])
-app.include_router(appointments.router, prefix="/appointments", tags=["appointments"])
+app.include_router(auth.router)
+app.include_router(reports.router)
+app.include_router(chatbot.router)
+app.include_router(reminders.router)
+app.include_router(tts.router)
+app.include_router(appointments.router)

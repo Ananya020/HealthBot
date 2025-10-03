@@ -5,14 +5,14 @@ from app.services.crud_user import create_user, authenticate_user
 from app.db.session import get_db
 from app.core.security import create_access_token, create_refresh_token
 
-router = APIRouter(prefix="/auth", tags=["auth"])
+router = APIRouter()
 
-@router.post("/signup", response_model=UserOut)
+@router.post("/auth/signup", response_model=UserOut)
 async def signup(user: UserCreate, db: AsyncSession = Depends(get_db)):
     existing = await create_user(db, user.email, user.password, user.role)
     return existing
 
-@router.post("/login", response_model=Token)
+@router.post("/auth/login", response_model=Token)
 async def login(user: UserCreate, db: AsyncSession = Depends(get_db)):
     authenticated_user = await authenticate_user(db, user.email, user.password)
     if not authenticated_user:

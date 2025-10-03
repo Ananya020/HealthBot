@@ -6,26 +6,28 @@ const ResultsTable = ({ analysis }) => {
   const { lab_values, interpretations, recommendations } = analysis;
 
   return (
-    <table className="table-auto border">
-      <thead>
-        <tr>
-          <th>Lab</th>
-          <th>Value</th>
-          <th>Interpretation</th>
-          <th>Advice</th>
-        </tr>
-      </thead>
-      <tbody>
-        {Object.keys(lab_values).map((lab) => (
-          <tr key={lab}>
-            <td>{lab}</td>
-            <td>{lab_values[lab]}</td>
-            <td>{interpretations[lab]}</td>
-            <td>{recommendations[lab]}</td>
+    <div className="overflow-x-auto w-full rounded-2xl shadow-lg bg-white p-4">
+      <table className="min-w-full border-collapse">
+        <thead>
+          <tr className="bg-gray-200 text-left">
+            <th className="px-4 py-2">Lab</th>
+            <th className="px-4 py-2">Value</th>
+            <th className="px-4 py-2">Interpretation</th>
+            <th className="px-4 py-2">Advice</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {Object.keys(lab_values).map((lab) => (
+            <tr key={lab} className="border-t hover:bg-gray-50">
+              <td className="px-4 py-2">{lab}</td>
+              <td className="px-4 py-2">{lab_values[lab]}</td>
+              <td className="px-4 py-2">{interpretations[lab]}</td>
+              <td className="px-4 py-2">{recommendations[lab]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 };
 

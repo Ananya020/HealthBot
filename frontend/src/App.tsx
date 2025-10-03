@@ -1,18 +1,18 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { useAuthStore } from "./store/useAuthStore";
 
-import Dashboard from "./pages/Dashboard";
-import Reports from "./pages/Reports";
-import Chatbot from "./pages/Chatbot";
+import Dashboard from "./pages/dashboard";
+import Reports from "./pages/reports";
+import Chatbot from "./pages/chatbot";
 import Reminders from "./pages/Reminders";
-import Appointments from "./pages/Appointments";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
+import Appointments from "./pages/appointents";
+import Login from "./pages/login";
+import Signup from "./pages/signup";
 
 function App() {
   const { token } = useAuthStore();
 
-  const PrivateRoute = ({ children }) => {
+  const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
     return token ? children : <Navigate to="/login" />;
   };
 

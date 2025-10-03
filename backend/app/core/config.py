@@ -3,16 +3,15 @@ from functools import lru_cache
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "AI-Medical-Assistant"
-    admin_email: str = "/api/v1"
 
-    #security
-    SECRET_KEY: str 
+    # security
+    SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
-    REFRESH_TOKEN_EXPIRE_MINUTES: int = 7
+    REFRESH_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
 
-    #Database and Cache
-    DB_URL: str
-    REDIS_URL: str
+    # Database and Cache
+    DATABASE_URL: str
+    REDIS_URL: str | None = None
 
     # Cloud KMS placeholders
     GCP_KMS_KEY: str | None = None
@@ -25,4 +24,4 @@ class Settings(BaseSettings):
 def get_settings():
     return Settings()
 
-settings= get_settings()
+settings = get_settings()

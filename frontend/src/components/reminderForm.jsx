@@ -1,4 +1,3 @@
-// src/components/ReminderForm.jsx
 import React, { useState } from "react";
 import api from "../services/api";
 
@@ -10,11 +9,11 @@ const ReminderForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const resp = await api.post("/reminders/", {
+      const resp = await api.post("/reminders", {
         text,
         remind_at: remindAt,
       });
-      setMessage(`Reminder scheduled for ${resp.data.remind_at}`);
+      setMessage(`Reminder scheduled successfully.`);
       setText("");
       setRemindAt("");
     } catch (err) {
@@ -24,10 +23,11 @@ const ReminderForm = () => {
   };
 
   return (
-    <div>
-      <h2>Schedule a Reminder</h2>
-      <form onSubmit={handleSubmit}>
+    <div className="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+      <h2 className="text-xl font-semibold mb-4">Schedule a Reminder</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
         <input
+          className="w-full border rounded px-3 py-2"
           type="text"
           placeholder="Reminder text"
           value={text}
@@ -35,14 +35,17 @@ const ReminderForm = () => {
           required
         />
         <input
+          className="w-full border rounded px-3 py-2"
           type="datetime-local"
           value={remindAt}
           onChange={(e) => setRemindAt(e.target.value)}
           required
         />
-        <button type="submit">Schedule</button>
+        <button className="w-full bg-blue-600 text-white rounded py-2" type="submit">
+          Schedule
+        </button>
       </form>
-      {message && <p>{message}</p>}
+      {message && <p className="mt-2 text-sm text-gray-600">{message}</p>}
     </div>
   );
 };

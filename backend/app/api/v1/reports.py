@@ -5,9 +5,9 @@ from app.services.nlp.ner_biobert import extract_with_biobert
 from app.services.nlp.simplifier import simplify_lab_results
 from app.api.deps import get_current_active_user
 
-router = APIRouter(prefix="/reports", tags=["reports"])
+router = APIRouter(tags=["reports"])
 
-@router.post("/upload")
+@router.post("/reports/upload")
 async def upload_report(
     file: UploadFile = File(...),
     current_user = Depends(get_current_active_user)
@@ -16,7 +16,7 @@ async def upload_report(
     # You can later store this in DB (Report model)
     return {"raw_text": raw_text}
 
-@router.post("/analyze")
+@router.post("/reports/analyze")
 async def analyze_report(
     file: UploadFile = File(...),
     current_user = Depends(get_current_active_user)

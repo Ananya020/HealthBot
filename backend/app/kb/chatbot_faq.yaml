@@ -6,3 +6,5 @@ responses:
   hello: "Hello! I am your virtual nurse assistant. How can I help you today?"
   what is glucose: "Glucose is your blood sugar level. Normal: 70–125 mg/dL."
   what is hba1c: "HbA1c shows average blood sugar over 3 months. Normal: 4–5.7%."
+
+

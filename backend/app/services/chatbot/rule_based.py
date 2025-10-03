@@ -19,3 +19,11 @@ def rag_response(user_message: str):
     context = retrieve(user_message)
     answer = generate_answer(user_message, context)
     return answer
+
+
+from app.services.rag.embeddings import EmbeddingStore
+from app.services.recommendations.kb_loader import load_all_kb_texts
+
+kb_texts = load_all_kb_texts()  # flatten YAMLs into a list of strings
+store = EmbeddingStore()
+store.embed_texts(kb_texts)  # regenerates FAISS index

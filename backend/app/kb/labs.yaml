@@ -1,0 +1,23 @@
+glucose:
+  unit: mg/dL
+  normal_range: [70, 125]
+  advice:
+    low: "Eat something with carbs and consult your doctor if persistent."
+    high: "Monitor diet, exercise. May indicate diabetes risk."
+    normal: "Glucose level is within normal range."
+
+hba1c:
+  unit: "%"
+  normal_range: [4, 5.7]
+  advice:
+    low: "Below normal, consult your doctor."
+    high: "High risk of diabetes, consider lifestyle changes."
+    normal: "HbA1c is normal."
+
+cholesterol:
+  unit: "mg/dL"
+  normal_range: [125, 200]
+  advice:
+    low: "Low cholesterol, monitor diet."
+    high: "High cholesterol, reduce saturated fats and exercise."
+    normal: "Cholesterol is within normal range."
